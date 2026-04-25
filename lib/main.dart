@@ -1,8 +1,13 @@
+import 'package:auricapri_games_common/auricapri_games_common.dart';
 import 'package:flutter/material.dart';
 
 import 'ds/app_colors.dart';
+import 'ds/app_theme.dart';
+import 'screens/splash_screen.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await ConsentService.load();
   runApp(const GameStackJumpApp());
 }
 
@@ -13,20 +18,10 @@ class GameStackJumpApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Stack Jump',
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: AppColors.primary),
-        scaffoldBackgroundColor: AppColors.background,
-        useMaterial3: true,
-      ),
-      home: const Scaffold(
-        backgroundColor: AppColors.background,
-        body: Center(
-          child: Text(
-            'Stack Jump — building...',
-            style: TextStyle(color: AppColors.text, fontSize: 22),
-          ),
-        ),
-      ),
+      debugShowCheckedModeBanner: false,
+      theme: AppTheme.dark,
+      color: AppColors.background,
+      home: const SplashScreen(),
     );
   }
 }
